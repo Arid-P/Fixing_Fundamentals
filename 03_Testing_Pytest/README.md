@@ -52,10 +52,29 @@ Write real, trustworthy tests with `pytest` — practice first on small modules,
     - `abs` absolute tolerance: fixed floor, default 1e-12, regardless of how small expected is
     - Why both exist: When expected is `0.0`, `rel * 0.0` is `0.0` — without `abs=1e-12`, any tiny `1e-16` float noise around zero would fail.
 
+### Handling Objects for Tests
+
+- **``:** 
+
+- **``:** 
+
+- **``:** 
+
+### `@pytest.mark.parametrize`, `ids`, `pytest.param`
+
+- **``:** 
+
+- **``:** 
+
+- **``:** 
+
 ### Copy
 
 - **``:** 
 
+- **``:** 
+
+- **``:** 
 
 
 ## What I struggled with
