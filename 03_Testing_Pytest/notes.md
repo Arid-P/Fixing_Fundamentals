@@ -45,3 +45,41 @@
   - Putting multiple calls inside one `with pytest.raises(...)` block: the first exception exits the `with` block and silently skips every call below it.
   - Passing unescaped `(` `)` in `match="low (10)..."` (treated as regex groups) or `"\("` in a non-raw string (`SyntaxWarning`). Use raw strings `r"\(10\)"`.
   - Using `==` on binary float math (`385.00000000000006 == 385` or `0.1 + 0.2 == 0.3`).
+
+## M03.03 — `@pytest.fixture`, Scopes, `yield` Teardown & `conftest.py`
+- **The Mental Model:** A `@pytest.fixture` is a per-test factory: every test that asks for `wallet` by parameter name gets its own freshly built `Wallet`, and `yield` puts a guaranteed cleanup hook (`wallet.close()`) right after the test finishes—pass or fail.
+- **How it Works:**
+  1. Declare `@pytest.fixture def wallet(): ...` and pass `wallet` as a parameter to `def test_x(wallet):` (`pytest` injects it automatically without calling `wallet()`).
+  2. Default `scope="function"` creates a new object per test; `"module"` or `"session"` shares one instance across a file or entire run (safe only for immutable/read-only data).
+  3. Replacing `return` with `yield` runs setup before `yield` and teardown after `yield`—even if the test raises `AssertionError`.
+  4. Fixtures in `tests/conftest.py` are auto-discovered across all test files in `tests/` with no `import`.
+- **Ari's Code:**
+  ```python
+  @pytest.fixture
+  def wallet():
+      wallet = Wallet("Ari", 100)
+      yield wallet
+      wallet.close()
+  ```
+- **Common Pitfalls:**
+  - Sharing a module-level mutable object or setting `scope="module"` on a mutable `Wallet`: `test_deposit` mutates balance to `150`, causing `test_withdraw` to see `120.0 == 70` instead of `70`.
+
+## M03.04 — `@pytest.mark.parametrize`, `pytest.param`, Stacked Parametrize & Stateful Invariants
+- **The Mental Model:** `@pytest.mark.parametrize` turns one test function into a table-driven suite where every row is an isolated test case; stacking two `parametrize` decorators multiplies them into a Cartesian grid (`M × N`).
+- **How it Works:**
+  1. `@pytest.mark.parametrize("amount, balance", [pytest.param(30, 130, id="thirty"), ...])` runs each row independently—if row 2 fails, rows 3+ still run.
+  2. Combine fixtures + `parametrize` by keeping the fixture name *only* in `def test_deposits(wallet, amount, balance):`, never inside `@pytest.mark.parametrize(...)`.
+  3. For stateful classes (`Wallet`), test constructor guards, history order, defensive copies (`wallet.history` mutation doesn't leak), and **error invariants** (failed `withdraw`/`transfer_to` leaves balances and histories unchanged).
+- **Ari's Code:**
+  ```python
+  @pytest.mark.parametrize("amount", [20, 40, 50, 69, 73])
+  @pytest.mark.parametrize("b_balance", [234, 42, 546, 654])
+  def test_transfer(wallet, amount: int, b_balance: int):
+      others = Wallet("B", b_balance)
+      wallet.transfer_to(others, amount)
+      assert wallet.balance == (100 - amount)
+      assert others.balance == (b_balance + amount)
+  ```
+- **Common Pitfalls:**
+  - Trying to pass the fixture object inside `@pytest.mark.parametrize("wallet, amount", ...)` (fixtures are injected by `def test_...` parameter name, not listed in `parametrize`).
+  - Checking `pytest.raises(...)` on a stateful method without asserting afterward that `balance` and `history` stayed intact.
