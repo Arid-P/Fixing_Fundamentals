@@ -79,3 +79,34 @@ Records atomic True/False verification statements, learner verbatim responses, g
 11. **Statement:** When testing a method that raises `ValueError` (such as `withdraw` with insufficient funds), verifying `pytest.raises(ValueError)` alone is enough without checking that `balance` and `history` remained unchanged. *(Key: False)*
     - **Ari's verbatim answer:** `f`
     - **Grade:** `Correct`
+
+---
+
+## M3-3 Gate (`M03.05`, `M03.07`) — First Pass (8/8 Correct)
+
+- **Ari's raw verbatim reply:** `t, f, t, f, f,    t, t, f. Passes green`
+
+1. **Statement:** Replacing `time.sleep` and `time.monotonic` with fakes during tests keeps the suite fast and deterministic rather than depending on real wall-clock timing. *(Key: True)*
+   - **Ari's verbatim answer:** `t`
+   - **Grade:** `Correct`
+2. **Statement:** If `module_c.py` imports `from time import sleep`, calling `monkeypatch.setattr(time, "sleep", fake_sleep)` replaces the `sleep` function that `module_c` calls. *(Key: False)*
+   - **Ari's verbatim answer:** `f`
+   - **Grade:** `Correct`
+3. **Statement:** Calling `monkeypatch.delenv("API_KEY")` without `raising=False` raises `KeyError` if `"API_KEY"` is not currently set in `os.environ`. *(Key: True)*
+   - **Ari's verbatim answer:** `t`
+   - **Grade:** `Correct`
+4. **Statement:** Changes made with `monkeypatch.setattr` or `monkeypatch.setenv` persist into later tests unless you manually undo them at the end of the test. *(Key: False)*
+   - **Ari's verbatim answer:** `f`
+   - **Grade:** `Correct`
+5. **Statement:** A plain `Mock()` implements dunder methods such as `__len__` and `__enter__` out of the box, so `len(Mock())` works without using `MagicMock()`. *(Key: False)*
+   - **Ari's verbatim answer:** `f`
+   - **Grade:** `Correct`
+6. **Statement:** Passing a list like `[TimeoutError("1"), "ok"]` to `Mock(side_effect=...)` causes the first call to raise `TimeoutError` and the second call to return `"ok"`. *(Key: True)*
+   - **Ari's verbatim answer:** `t`
+   - **Grade:** `Correct`
+7. **Statement:** Using `Mock(spec=real_fn)` instead of a plain `Mock()` causes misspelled assertion calls like `mock.assret_called_once()` to raise `AttributeError` rather than passing silently. *(Key: True)*
+   - **Ari's verbatim answer:** `t`
+   - **Grade:** `Correct`
+8. **Statement:** Checking only the return value of `retry_with_backoff(fn)` proves that `sleep` was called with exponential backoff delays (`1.0`, `2.0`, ...). *(Key: False)*
+   - **Ari's verbatim answer:** `f`
+   - **Grade:** `Correct`

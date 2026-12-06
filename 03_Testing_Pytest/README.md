@@ -168,6 +168,97 @@ Write real, trustworthy tests with `pytest` — practice first on small modules,
 
 - **Testing stateful classes:** If you have an object with various states (state machine) then you must implement testing for every state, the transition, the result, when the object becomes obsolete.
 
+### `monkeypatch`, Patch Targets & Auto-Teardown
+
+- **Patching:** ? Temporarily swapping a real function, attribute, or env var for a fake one during a single test, then automatically restoring the original when the test ends. E.g., e.g., replacing real `time.sleep` with a do-nothing function. For this we use `monkeypatch`, a built-in `pytest` fixture. 
+
+- **Why patch?:** Real `time.sleep()`, wall clocks (`time.monotonic()`), and host `os.environ` make tests slow or machine-dependent. So we just add `monkeypatch` as a test parameter.
+
+- **`monkeypatch.setattr(...)`:** If an object is in the modules local namespace (`from time import sleep`, then sleep is in local namespace), then simply doing `def test_x(monkeypatch): ...` will not solve the problem. So, we use `monkeypatch.setattr(obj, "attr_name", new_value)`, where `.setattr` replaces `obj.attr_name` with `new_value` for that test only, then restores it automatically afterward. E.g.,
+    ```py
+    def test_example(monkeypatch):
+        monkeypatch.setattr(math, "sqrt", lambda x: 99)  # math.sqrt(4) -> 99 here only
+    ```
+    ```py
+    def test_fake_clock(monkeypatch):
+        times = iter([10.0, 12.5])
+        monkeypatch.setattr(some_module.time, "monotonic", lambda: next(times))
+    ```
+
+- **Other use of `monkeypatch`:** We also use `monkeypatch` for `env` variables, `dict`s etc. They are: `monkeypatch.setenv("VAR", "val")`, `monkeypatch.delenv("VAR", raising=False)` deleting an unset var doesn't raise `KeyError`, `monkeypatch.setitem(cfg, "key", val)` for `dicts`. E.g.,
+    ```py
+    import os
+    import pytest
+
+    def test_env_examples(monkeypatch):
+        # 1. Force an env var to be absent (even if the user's shell set it)
+        monkeypatch.delenv("API_MODE", raising=False)
+        assert os.environ.get("API_MODE") is None
+
+        # 2. Set an env var for this test only (env values must be strings)
+        monkeypatch.setenv("API_MODE", "sandbox")
+        assert os.environ["API_MODE"] == "sandbox"
+        # After this test ends, pytest automatically restores os.environ["API_MODE"]
+
+
+    def test_dict_example(monkeypatch):
+        config = {"retries": 3, "debug": False}
+
+        # 3. Temporarily override a dict key (and auto-restore after the test)
+        monkeypatch.setitem(config, "retries", 0)
+        assert config["retries"] == 0
+    ```
+
+### Fake testing functions
+
+- **`Mock`:** When testing code that depends on another function, clock, or API client, writing custom dummy functions or fake classes by hand for every test gets tedious very fast. So, we have `Mock` (`from unittest.mock import Mock`), using which we can create a fake copy for the required object, and we can call it like a function, read or assign any attribute on it, and later inspect how it was called. Setting `return_value=...` tells the mock what to return whenever it is called. 
+
+- **`MagicMock`:** It is a subclass of `Mock`, `from unittest.mock import MagicMock`. It pre-implements Python's dunder ("magic") methods (`__len__, __getitem__, __iter__, __enter__/__exit__`). A plain `Mock` does not support those dunder protocols.
+
+    ```py
+    from unittest.mock import MagicMock, Mock
+
+    # 1. Normal callable returning a fixed value
+    get_rate = Mock(return_value=83.5)
+    assert get_rate("USD") == 83.5
+
+    # 2. Fake object with attributes
+    resp = Mock()
+    resp.status_code = 200
+    resp.json.return_value = {"ok": True}
+    assert resp.json() == {"ok": True}
+
+    # 3. Trap: plain Mock() fails on dunder protocols like len(), MagicMock works
+    # len(Mock())  -> TypeError: object of type 'Mock' has no len()
+    bag = MagicMock()
+    bag.__len__.return_value = 3
+    assert len(bag) == 3
+    ```
+
+- **`side_effect`:** `return_value` returns the same value regardless of the call. But IRL dependencies often show different behavior based upon the scenario. So `side_effect` gives a `Mock` dynamic per-call behavior. `side_effect` has priority above `return_value`.
+    ```py
+    from unittest.mock import Mock
+
+    fetch = Mock(side_effect=[TimeoutError("slow"), {"id": 1}])
+    # 1st call raises TimeoutError("slow"); 2nd call returns {"id": 1}
+
+    clock = [0.0]
+    def advance_clock(seconds: float) -> None:
+        clock[0] += seconds
+
+    fake_sleep = Mock(side_effect=advance_clock)
+    fake_sleep(1.5)
+    fake_sleep(2.5)
+    assert clock[0] == 4.0
+    ```
+
+- **Call Assertions:** This is for "What happened in the processing, besides the return value?" (like did it retry 3 times or 1 time?). Every `Mock` records a log of every call made to it. These are:
+    - *`mock.call_count`:* total number of times `mock` was called.
+    - *`mock.assert_called_once_with(*args, **kwargs)`:* passes only if `mock` was called exactly once with those exact arguments.
+    - *`mock.call_args_list`:* ordered list of `call(...)` objects (`from unittest.mock import call`) for checking multi-call argument sequences.
+    - *The silent-typo trap:* Since a normal `Mock` auto creates any attribute you touch (call on it), a typo like `mock.assrt_call_once()` is valid and creates a brand-new child mock named `assrt_called_once`.
+    - *`Mock(spec=<function>)` This restricts the `mock` to the attributes that actually exist in `<function>`, so typos raise an error.
+
 ### Copy
 
 - **``:** 

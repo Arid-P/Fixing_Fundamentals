@@ -83,3 +83,37 @@
 - **Common Pitfalls:**
   - Trying to pass the fixture object inside `@pytest.mark.parametrize("wallet, amount", ...)` (fixtures are injected by `def test_...` parameter name, not listed in `parametrize`).
   - Checking `pytest.raises(...)` on a stateful method without asserting afterward that `balance` and `history` stayed intact.
+
+## M03.05 — `monkeypatch` (Attributes, Env Vars & Auto-Teardown)
+- **The Mental Model:** `monkeypatch` is a temporary stage-prop swap: it replaces a function, attribute, dict key, or environment variable for a single test and automatically puts the real one back when the test ends.
+- **How it Works:**
+  1. `monkeypatch.setattr(target_obj, "attr", fake)` swaps `target_obj.attr` (must pass a callable if the code calls `attr()`, not a single pre-evaluated value).
+  2. **Patch where looked up, not where defined:** `from time import sleep` binds `sleep` in `module_c`'s namespace, so patch `monkeypatch.setattr(module_c, "sleep", fake)` rather than `time.sleep`.
+  3. `monkeypatch.setenv("K", "v")` / `monkeypatch.delenv("K", raising=False)` / `monkeypatch.setitem(d, k, v)` isolate env/config changes per test.
+- **Ari's Code:**
+  ```python
+  def test_stopwatch(stopwatch, monkeypatch):
+      times = iter([0.0, 1.0, 2.0, 4.0, 7.0, 13.0, 20.0])
+      monkeypatch.setattr(time, "monotonic", lambda: next(times))
+      stopwatch.start()
+      assert stopwatch.elapsed() == 1.0
+  ```
+- **Common Pitfalls:**
+  - Passing `next(times)` instead of `lambda: next(times)` (`TypeError: 'float' object is not callable`).
+  - Passing a string `"module_c"` instead of the imported module object to `monkeypatch.setattr(module_c, "sleep", ...)`.
+  - Patching `time.sleep` when the target module used `from time import sleep` (causes real 3s sleep instead of 0.04ms).
+
+## M03.07 — `unittest.mock` (`Mock`, `MagicMock`, `side_effect`, `spec=`)
+- **The Mental Model:** `Mock` is a programmable stunt double that returns or raises whatever you configure and records every call made to it.
+- **How it Works:**
+  1. `Mock(return_value=x)` returns `x` on every call; `MagicMock` adds dunder protocols (`__len__`, `__enter__`).
+  2. `side_effect` accepts a list (pops one item per call; raises exceptions in the list), a single exception, or a callable (e.g., advancing a fake clock).
+  3. Inspect `call_count`, `assert_called_once_with(...)`, and `call_args_list`. Pass `spec=real_fn` so misspelled assertions like `assret_called_once()` raise `AttributeError` instead of passing silently.
+- **Ari's Code:**
+  ```python
+  monkeypatch.setattr(module_c, "sleep", lambda x: 10)
+  wait = Mock(side_effect=[ConnectionError, ConnectionError, 10])
+  ```
+- **Common Pitfalls:**
+  - Plain `Mock()` silently accepts typos on assertion methods unless `spec=` is set.
+  - Using `Mock()` when code calls `len(obj)` or `with obj:` (`MagicMock()` is required).
