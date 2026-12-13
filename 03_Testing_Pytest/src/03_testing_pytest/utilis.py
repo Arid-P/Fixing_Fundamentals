@@ -65,11 +65,15 @@ def api_failure_handler(
             )
             print("Invalid GITHUB_TOKEN provided in .env.")
         elif api_payload["status code"] == 404:
-            name = api_payload["request"].url.split("/")[4]
             logger.info(
                 "HTTPERROR has occured. Username provided does not exist. status code: %s",
                 api_payload["status code"],
             )
+            logger.debug(
+                "HTTPERROR has occured. Username provided does not exist. \nthe request url: %s",
+                api_payload["request"].url
+            )
+            name = api_payload["request"].url.split("/")[4]
             print(f"Error: User '{name}' does not exist on GitHub.")
         elif api_payload["status code"] in {429, 403}:
             logger.info(

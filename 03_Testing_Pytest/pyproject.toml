@@ -36,3 +36,6 @@ pythonpath = [
     "src/03_testing_pytest/gh_report/src/gh",
 ]
 testpaths = ["tests"]
+
+[tool.pyright]
+extraPaths = ["src", "src/03_testing_pytest"]

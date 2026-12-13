@@ -84,6 +84,12 @@ def _rate_limits(headers: dict[str, str]) -> dict[str, str]:
         logger.debug("The payload: %s", payload)
 
         print("Some internal error has occured")
+        return {
+            "total": "N/a",
+            "amount left": "N/a",
+            "time left": "N/a",
+            "rl-reset": f"Rate Limit Reset: N/a",
+        }
 
     time_diff = (dt.fromtimestamp(float(payload["headers"].get("X-RateLimit-Reset"))) - dt.now()).seconds  # type: ignore
 
@@ -328,7 +334,8 @@ def user_summary(username: str, information: dict[str, dict[str, Any]]) -> None:
         ),
         "rate_limit_remaining": (
             information["rate_limits"]["amount left"]
-            if information["rate_limits"] else "Cached used"
+            if information["rate_limits"]
+            else "Cached used"
         ),
     }
 
