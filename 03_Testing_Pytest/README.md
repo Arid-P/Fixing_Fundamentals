@@ -252,6 +252,15 @@ Write real, trustworthy tests with `pytest` — practice first on small modules,
     assert clock[0] == 4.0
     ```
 
+- **`@pytest.mark.xfail`:** We use ti for known *bugs* which are to be fixed in the future. It tells `pytest` that this test should fail. The `strict` (`bool`) parameter to be `True` if you want a warning where it doesn't fail. E.g.,
+    ```py
+    @pytest.mark.xfail(reason="bug: parse_port accepts 0", strict=True)
+    def test_zero_port_bug():
+        with pytest.raises(ValueError):
+            parse_port("0")
+    ```
+
+
 - **Call Assertions:** This is for "What happened in the processing, besides the return value?" (like did it retry 3 times or 1 time?). Every `Mock` records a log of every call made to it. These are:
     - *`mock.call_count`:* total number of times `mock` was called.
     - *`mock.assert_called_once_with(*args, **kwargs)`:* passes only if `mock` was called exactly once with those exact arguments.

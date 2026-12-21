@@ -63,36 +63,44 @@ def api_failure_handler(
                 "HTTPERROR has occured. Invalid Github Token. status code: %s",
                 api_payload["status code"],
             )
+
             print("Invalid GITHUB_TOKEN provided in .env.")
+
         elif api_payload["status code"] == 404:
             logger.info(
                 "HTTPERROR has occured. Username provided does not exist. status code: %s",
                 api_payload["status code"],
             )
+            
             logger.debug(
                 "HTTPERROR has occured. Username provided does not exist. \nthe request url: %s",
                 api_payload["request"].url
             )
+
             name = api_payload["request"].url.split("/")[4]
             print(f"Error: User '{name}' does not exist on GitHub.")
+
         elif api_payload["status code"] in {429, 403}:
             logger.info(
                 "HTTPERROR has occured. Rate Limit exceeded. status code: %s",
                 api_payload["status code"],
             )
+
             reset_ts = api_payload["headers"].get("X-RateLimit-Reset")
+
             if reset_ts:
                 reset_local = dt.fromtimestamp(float(reset_ts)).strftime('%Y-%m-%d %H:%M:%S')
                 exit(f"Rate limit exceeded. Resets at {reset_local} local time.")
             else:
                 exit("Rate limit exceeded.")
+
         elif api_payload["status code"] >= 500:
             logger.info(
                 "ServerError has occured. Rate Limit exceeded. status code: %s",
                 api_payload["status code"],
             )
+
             print(f"GitHub API server error ({api_payload["status code"]}).")
-            pass
 
         logger.debug("The error: %s", api_payload["error"])
         payload["cache"] = True

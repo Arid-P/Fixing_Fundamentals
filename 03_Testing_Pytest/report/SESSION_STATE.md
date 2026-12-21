@@ -1,6 +1,7 @@
 # Session State — Milestone 03: Testing with pytest
 
-- **Current Status:** `M3-3` gate `8/8` passed (`tests/test_module_c.py` `3 passed`, `86%` cov); starting `M3-4`
+- **Current Status:** `⏸️ PAUSED` (2026-12-22, D32) — `M3-1`..`M3-3` verified (`30/30` gates, `4.0 h`); `gh_report` Stage 1 started (`tests/test_processing.py` + `tests/test_utilis.py`: `29 passed, 1 xfailed` in `0.20s`); remaining items deferred until needed / pre-M04.
+- **Note on `test_utilis.py`:** Fixed 1-line `"rang, inps"` parametrize typo (`2026-12-22`); `test_int_valid_value_error`/`index_error` still nest `raises(ValueError/IndexError)` inside `raises(SystemExit)` (inner block bypassed when `SystemExit` propagates). `test_cache.py`, `test_cli.py`, `test_main.py`, `test_paths.py` remain empty stubs.
 - **Checkpoints Done:**
   - `M3-1`: M03.01–02 (`tests/test_module_a.py` — `9 passed`, 100% coverage on `module_a.py`; gate `11/11` first pass)
   - `M3-2`: M03.03–04 (`tests/test_module_b.py` — `100 passed`, 100% coverage on `module_b.py`; gate `11/11` first pass)

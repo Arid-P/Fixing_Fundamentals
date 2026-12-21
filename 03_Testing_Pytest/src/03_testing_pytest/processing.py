@@ -102,10 +102,10 @@ def _rate_limits(headers: dict[str, str]) -> dict[str, str]:
     sec = int(time_diff)
 
     times = [
-        f"{str(days) + " days " if days else ""}",
-        f"{str(hours) + " hours " if hours else ""}",
-        f"{str(mins) + " mins " if mins else ""}",
-        f"{str(sec) + " sec " if sec else ""}",
+        str(days) + " days " if days else "",
+        str(hours) + " hours " if hours else "",
+        str(mins) + " mins " if mins else "",
+        str(sec) + " sec" if sec else "",
     ]
 
     return {

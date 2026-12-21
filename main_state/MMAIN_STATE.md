@@ -1,8 +1,8 @@
 # MMAIN_STATE — Rolling Planner State (Phase 1: M00–M05)
 
-**Last updated:** 2026-11-25  
+**Last updated:** 2026-12-22  
 **Planner charter:** `Journey_Docs/PLANNER_CHARTER.md`  
-**Docs status:** Restructure edits (`D27`–`D29`, M02 closeout, M03–M05 renumbering) applied to `Journey_Docs/` and `Milestones/` (pending learner diff approval + commit).
+**Docs status:** M03 logged as `⏸️ Paused` (`D32`, `2026-12-22`); `D30`–`D32` synced in `Journey_Docs/` and `Milestones/`.
 
 ---
 
@@ -14,7 +14,7 @@
   - **M02 (`02_APIs_HTTP`):** Done (20/21 atoms `[x]`, `M02.21` skipped; M2-8 hardening committed `618b5f2`, S-Gate 7/7 + C-Gate 7/7 passed, token rotated `2026-11-24 18:44`).
     - **Hours:** `~22.0h` logged (`M2-8 ~2.0h`; learner also reported `11.0–11.5h` for whole `gh_report` [M2-7+M2-8] -> `~24.0–24.5h` total vs `~12h` planned).
     - C1 request-count proof waived to pytest; `Used: N/A` and UI typos accepted; six behaviors deferred to M03.
-  - **M03 (`03_Testing_Pytest`) — ACTIVE NEXT:** Window Dec 2026–mid Jan 2027 (~2 h/week; est. 12–15 h). Folder initialized (`d62e639`), `gh_report` source copied as capstone (`9884a52`, imports verified under pytest pythonpath). **Next checkpoint: `M3-1` (M03.01–02, practice module A: pure functions). Do not touch `gh_report/` until M3-1..M3-5 practice atoms are done.**
+  - **M03 (`03_Testing_Pytest`) — ⏸️ PAUSED (2026-12-22, D32):** `5/14` `[x]` (`M03.01`–`05`), `1` `[~]` (`M03.07`), `8` `[ ]` (`M03.06`, `M03.08`–`14`). Practice `M3-1`..`M3-3` passed `30/30` cold gates (`4.0 h` logged); switched directly to `gh_report` Stage 1 (`D31`: `test_processing.py` + `test_utilis.py`, `29 passed, 1 xfailed` in `0.20s`), then paused with remaining atoms deferred until needed / pre-M04.
   - **M04 (`04_FastAPI_SQLAlchemy_Backend`):** Planned Feb 2027 (after Class 12 SQL).
   - **M05 (`05_Frontend_Deployment`):** Planned ~Jun–Sep 2027.
 - **Phase 2 (CBSE CS):** Class 11 U1 (10/10) + U2 (28/28) done; U3 deferred to last week of Jan 2027 (D22); Class 12 diagnostic (statements 37–66) pending before Jan 2027.
@@ -28,7 +28,7 @@
 - **M00 (`M00.01`–`M00.14`):** 14/14 `[x]`
 - **M01 (`M01.01`–`M01.24`):** 24/24 `[x]`
 - **M02 (`M02.01`–`M02.21`):** 20/21 `[x]`, `M02.21` `[ ]` (optional, skipped)
-- **M03 (`M03.01`–`M03.14`):** 0/14 `[ ]` (`M3-1` next; cold-write tests scheduled at `M3-2` and `M3-5`)
+- **M03 (`M03.01`–`M03.14`):** 5/14 `[x]`, 1 `[~]` (`M03.07`), 8 `[ ]` (`M03.06`, `M03.08`–`14`) — paused (D32)
 - **M04 (`M04.01`–`M04.25`):** 0/25 `[ ]`
 - **M05 (`M05.01`–`M05.27`):** 0/27 `[ ]`
 
