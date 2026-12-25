@@ -9,18 +9,22 @@ with one real "build" — not a toy example.
 
 ---
 
-## Progress Log
+## Progress Log (`D35` — `M00–M04` + `EM1–EM3`)
 
-| # | Milestone | Status | Started | Finished |
-|---|-----------|--------|---------|----------|
-| 00 | Environment & Tooling (uv) | ✅ Done | | |
-| 01 | JSON, Virtual Environments, Git Merge Conflicts | ✅ Done | | |
-| 02 | APIs & HTTP (requests, status codes, auth) | ✅ Done | 2026-10-28 | 2026-11-24 |
-| 03 | Testing with pytest (practice first, gh_report capstone) | ⏸️ Paused (5/14 [x]) | 2026-12-05 | — (paused 2026-12-22) |
-| 04 | FastAPI + SQLAlchemy Backend (fix circular imports) | 🔲 Not started | | |
-| 05 | Frontend Basics + Deployment | 🔲 Not started | | |
+| ID | Milestone | Disk Folder | Status | Started | Notes |
+|---|---|---|---|---|---|
+| `M00` | Environment & Tooling (`uv`) | `00_Environment_UV/` | ✅ Done (`14/14`) | | `~3.25 h` actual |
+| `M01` | JSON + Git Merge Conflicts | `01_JSON_Environments_Git/` | ✅ Done (`24/24`) | | |
+| `M02` | APIs & HTTP (`gh_report`) | `02_APIs_HTTP/` | ✅ Done (`20/21`) | 2026-10-28 | Finished 2026-11-24; 6 edge behaviors deferred to `EM1` |
+| `EM1` | Testing with `pytest` | `03_Testing_Pytest/` | ⏸️ **INCOMPLETE** (`5/14 [x], 1 [~]`) | 2026-12-05 | Paused 2026-12-22; req Smoke Core (`~1.5 h`) in `M%`, tail in `E%` |
+| `EM2` | SQL *(spec pending)* | `EM2_SQL/` *(not created)* | 🔲 **INCOMPLETE** | | Absorbs `p09` / SQL depth; blocks `M03`/`M04` |
+| `EM3` | *(spec pending)* | `EM3_.../` *(not created)* | 🔲 **INCOMPLETE** | | Spec pending; blocks `M03`/`M04` |
+| `M03` | FastAPI + SQLAlchemy Backend | `04_FastAPI_SQLAlchemy_Backend/` | 🔒 **BLOCKED** | | Blocked until `EM1`, `EM2`, `EM3` complete (`D35`) |
+| `M04` | Frontend Basics + Deployment | `05_Frontend_Deployment/` | 🔒 **BLOCKED** | | Blocked until `M03` & `EM1–EM3` complete (`D35`) |
 
-Status key: 🔲 Not started · 🟡 In progress · ⏸️ Paused · ✅ Done · 🔁 Revisit later
+> **Gate Rule (`D35`):** `EM1`, `EM2`, and `EM3` are incomplete, and nothing in `M03`/`M04` can proceed until `EM1`, `EM2`, and `EM3` are defined and completed.
+
+Status key: 🔲 Not started / Incomplete · 🟡 In progress · ⏸️ Paused / Incomplete · 🔒 Blocked · ✅ Done · 🔁 Revisit later
 
 ---
 
