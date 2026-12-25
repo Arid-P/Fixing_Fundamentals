@@ -9,20 +9,23 @@ with one real "build" — not a toy example.
 
 ---
 
-## Progress Log (`D35` — `M00–M04` + `EM1–EM3`)
+## Progress Log (`D37` — Ordered `M00–M04` + Unordered Date-Free `EM1–EM4`)
+
+**Track Split:** Detailed specs live in `Journey_Docs/02` (`M00–M04`) and `Journey_Docs/02b` (`EM1–EM4`).
 
 | ID | Milestone | Disk Folder | Status | Started | Notes |
 |---|---|---|---|---|---|
-| `M00` | Environment & Tooling (`uv`) | `00_Environment_UV/` | ✅ Done (`14/14`) | | `~3.25 h` actual |
-| `M01` | JSON + Git Merge Conflicts | `01_JSON_Environments_Git/` | ✅ Done (`24/24`) | | |
-| `M02` | APIs & HTTP (`gh_report`) | `02_APIs_HTTP/` | ✅ Done (`20/21`) | 2026-10-28 | Finished 2026-11-24; 6 edge behaviors deferred to `EM1` |
-| `EM1` | Testing with `pytest` | `03_Testing_Pytest/` | ⏸️ **INCOMPLETE** (`5/14 [x], 1 [~]`) | 2026-12-05 | Paused 2026-12-22; req Smoke Core (`~1.5 h`) in `M%`, tail in `E%` |
-| `EM2` | SQL *(spec pending)* | `EM2_SQL/` *(not created)* | 🔲 **INCOMPLETE** | | Absorbs `p09` / SQL depth; blocks `M03`/`M04` |
-| `EM3` | *(spec pending)* | `EM3_.../` *(not created)* | 🔲 **INCOMPLETE** | | Spec pending; blocks `M03`/`M04` |
-| `M03` | FastAPI + SQLAlchemy Backend | `04_FastAPI_SQLAlchemy_Backend/` | 🔒 **BLOCKED** | | Blocked until `EM1`, `EM2`, `EM3` complete (`D35`) |
-| `M04` | Frontend Basics + Deployment | `05_Frontend_Deployment/` | 🔒 **BLOCKED** | | Blocked until `M03` & `EM1–EM3` complete (`D35`) |
+| `M00` | Environment & Tooling (`uv`) | `00_Environment_UV/` | ✅ Done (`14/14`) | | `~3.25 h` actual / `8 h` baseline (`100%` chunk rule) |
+| `M01` | JSON + Git Merge Conflicts | `01_JSON_Environments_Git/` | ✅ Done (`24/24`) | | `M%` (ordered) |
+| `M02` | APIs & HTTP (`gh_report`) | `02_APIs_HTTP/` | ✅ Done (`20/21`) | 2026-10-28 | Finished 2026-11-24; 6 edge behaviors deferred to `EM1` (`M%`) |
+| `M03` | FastAPI + SQLAlchemy Backend | `04_FastAPI_SQLAlchemy_Backend/` | 🔒 **BLOCKED** | | Blocked until `EM1` Smoke Core completes (ordered + dated `M%`) |
+| `M04` | Frontend Basics + Deployment | `05_Frontend_Deployment/` | 🔒 **BLOCKED** | | Blocked until `M03` completes (ordered + dated `M%`) |
+| `EM1` | Testing with `pytest` | `03_Testing_Pytest/` | ⏸️ **INCOMPLETE** (`5/14 [x], 1 [~]`) | 2026-12-05 | Unordered & date-free; Smoke Core (`~1.5 h` `M%`) gates `M03`; tail in `E%` |
+| `EM2` | Database (SQL → DB Design → PG → Adv SQL) | `EM2_Database/` *(not created)* | 🔲 **Spec Final** (`0/26`) | | Unordered & date-free (non-blocking); `Parts 1–3` in `M%`, `Parts 4–5` in `E%` |
+| `EM3` | Skipped NCERT CS + IP Completion | `EM3_NCERT_CS_IP/` *(not created)* | 🔲 **Spec Final** (`0/12`) | | Unordered & date-free (non-blocking; `100% E%`, ~12–14 h) |
+| `EM4` | Data Structures & Algorithms (`DSA`) | `EM4_DSA/` *(not created)* | 🔲 **Spec Final** (`0/31`) | | Unordered & date-free (non-blocking); `Part 1A+1B` `M%`, `Parts 2–7` `E%` (Python/C++) |
 
-> **Gate Rule (`D35`):** `EM1`, `EM2`, and `EM3` are incomplete, and nothing in `M03`/`M04` can proceed until `EM1`, `EM2`, and `EM3` are defined and completed.
+> **Governance Rules (`D37`):** `M00–M04` run strictly in order with target windows. `EM1–EM4` are **mutually independent, unordered, and completely date-free** (even their compulsory `M%` slices). Completing any whole chunk credits `100%` of its planned baseline weight regardless of actual hours logged.
 
 Status key: 🔲 Not started / Incomplete · 🟡 In progress · ⏸️ Paused / Incomplete · 🔒 Blocked · ✅ Done · 🔁 Revisit later
 
