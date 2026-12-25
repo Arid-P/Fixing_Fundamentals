@@ -9,23 +9,19 @@ with one real "build" — not a toy example.
 
 ---
 
-## Progress Log (`D37` — Ordered `M00–M04` + Unordered Date-Free `EM1–EM4`)
+## Progress Log (`D40` — Ordered `M00–M04` Only)
 
-**Track Split:** Detailed specs live in `Journey_Docs/02` (`M00–M04`) and `Journey_Docs/02b` (`EM1–EM4`).
+**Scope Split (`D40`):** `Milestones/` holds strictly the ordered, dated **`M00–M04`** build ladder (`Journey_Docs/02`). Testing (`03_Testing_Pytest/` → `PI1`) and `PI2–PI4` moved into **`~/Programing-Workspace/CS_Pillars/`** ([CS-Pillars](https://github.com/Arid-P/CS-Pillars), `Journey_Docs/08`).
 
 | ID | Milestone | Disk Folder | Status | Started | Notes |
 |---|---|---|---|---|---|
 | `M00` | Environment & Tooling (`uv`) | `00_Environment_UV/` | ✅ Done (`14/14`) | | `~3.25 h` actual / `8 h` baseline (`100%` chunk rule) |
 | `M01` | JSON + Git Merge Conflicts | `01_JSON_Environments_Git/` | ✅ Done (`24/24`) | | `M%` (ordered) |
-| `M02` | APIs & HTTP (`gh_report`) | `02_APIs_HTTP/` | ✅ Done (`20/21`) | 2026-10-28 | Finished 2026-11-24; 6 edge behaviors deferred to `EM1` (`M%`) |
-| `M03` | FastAPI + SQLAlchemy Backend | `04_FastAPI_SQLAlchemy_Backend/` | 🔒 **BLOCKED** | | Blocked until `EM1` Smoke Core completes (ordered + dated `M%`) |
+| `M02` | APIs & HTTP (`gh_report`) | `02_APIs_HTTP/` | ✅ Done (`20/21`) | 2026-10-28 | Finished 2026-11-24; 6 edge behaviors deferred to `CS_Pillars/PI1` (`M%`) |
+| `M03` | FastAPI + SQLAlchemy Backend | `04_FastAPI_SQLAlchemy_Backend/` | 🔒 **BLOCKED** | | Blocked until `CS_Pillars/PI1` Smoke Core completes (`PI1.06`+`08`) |
 | `M04` | Frontend Basics + Deployment | `05_Frontend_Deployment/` | 🔒 **BLOCKED** | | Blocked until `M03` completes (ordered + dated `M%`) |
-| `EM1` | Testing with `pytest` | `03_Testing_Pytest/` | ⏸️ **INCOMPLETE** (`5/14 [x], 1 [~]`) | 2026-12-05 | Unordered & date-free; Smoke Core (`~1.5 h` `M%`) gates `M03`; tail in `E%` |
-| `EM2` | Database (SQL → DB Design → PG → Adv SQL) | `EM2_Database/` *(not created)* | 🔲 **Spec Final** (`0/26`) | | Unordered & date-free (non-blocking); `Parts 1–3` in `M%`, `Parts 4–5` in `E%` |
-| `EM3` | Skipped NCERT CS + IP Completion | `EM3_NCERT_CS_IP/` *(not created)* | 🔲 **Spec Final** (`0/12`) | | Unordered & date-free (non-blocking; `100% E%`, ~12–14 h) |
-| `EM4` | Data Structures & Algorithms (`DSA`) | `EM4_DSA/` *(not created)* | 🔲 **Spec Final** (`0/31`) | | Unordered & date-free (non-blocking); `Part 1A+1B` `M%`, `Parts 2–7` `E%` (Python/C++) |
 
-> **Governance Rules (`D37`):** `M00–M04` run strictly in order with target windows. `EM1–EM4` are **mutually independent, unordered, and completely date-free** (even their compulsory `M%` slices). Completing any whole chunk credits `100%` of its planned baseline weight regardless of actual hours logged.
+> **Rule Summary (`D40`):** `M00–M04` run strictly in order with target windows. `PI1–PI4` live in `CS_Pillars/`, are mutually independent/unordered/date-free, and only **`PI1` Smoke Core** gates `M03`.
 
 Status key: 🔲 Not started / Incomplete · 🟡 In progress · ⏸️ Paused / Incomplete · 🔒 Blocked · ✅ Done · 🔁 Revisit later
 
